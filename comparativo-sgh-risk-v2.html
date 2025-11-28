@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativo SPDATA SGH vs. Risk Sistemas</title>
+    <style>
+        :root {
+            --spdata-color: #0066cc;
+            --risk-color: #cc3300;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--spdata-color), #004499);
+            color: var(--light-text);
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 25px 0 15px;
+            color: var(--spdata-color);
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 20px 0 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .spdata-card {
+            border-top: 5px solid var(--spdata-color);
+        }
+        
+        .risk-card {
+            border-top: 5px solid var(--risk-color);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .spdata-title {
+            color: var(--spdata-color);
+        }
+        
+        .risk-title {
+            color: var(--risk-color);
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .spdata-feature li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .risk-feature li:before {
+            content: "✗";
+            color: var(--risk-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #e0f7fa, #b3e5fc);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            border-left: 5px solid var(--spdata-color);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background-color: var(--spdata-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .spdata-cell {
+            background-color: rgba(0, 102, 204, 0.1);
+        }
+        
+        .risk-cell {
+            background-color: rgba(204, 51, 0, 0.1);
+        }
+        
+        .conclusion {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+            border-left: 5px solid var(--spdata-color);
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .module-card {
+            background: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid var(--spdata-color);
+        }
+        
+        .modules-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin: 30px 0;
+        }
+        
+        .modules-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .total-badge {
+            background-color: var(--spdata-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Comparativo de Sistemas de Gestão Hospitalar</h1>
+            <p class="subtitle">SPDATA SGH vs. Risk Sistemas - Hospital Madalena Sofia</p>
+        </header>
+        
+        <section class="highlight">
+            <h2>Por que a SPDATA SGH é a escolha mais inteligente para o Hospital Madalena Sofia</h2>
+            <p>Enquanto o Hospital Madalena Sofia se prepara para expansão, a escolha do sistema de gestão definirá se teremos <strong>gargalos ou tração para crescer</strong>. A SPDATA oferece uma solução completa, especializada e com melhor custo-benefício para hospitais em crescimento.</p>
+        </section>
+        
+        <section class="modules-section">
+            <div class="modules-header">
+                <h2>Soluções Incluídas no Projeto</h2>
+                <div class="total-badge">SOLUÇÃO COMPLETA</div>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card">Chamada Digital</div>
+                <div class="module-card">Painel Estatístico</div>
+                <div class="module-card">Recepção Interna</div>
+                <div class="module-card">Recepção Ambulatorial</div>
+                <div class="module-card">Controle de Acesso</div>
+                <div class="module-card">Bloco Cirúrgico</div>
+                <div class="module-card">Controle de Estoque</div>
+                <div class="module-card">Radiologia</div>
+                <div class="module-card">Ultrassonografia</div>
+                <div class="module-card">Financeiro</div>
+                <div class="module-card">Faturamento AIH</div>
+                <div class="module-card">Faturamento BPA</div>
+                <div class="module-card">Faturamento Convênios</div>
+                <div class="module-card">Prontuário Eletrônico</div>
+                <div class="module-card">Agendamento Online</div>
+                <div class="module-card">Gestão de Custos</div>
+                <div class="module-card">BI</div>
+                <div class="module-card">PACS</div>
+            </div>
+            <p style="margin-top: 15px; font-style: italic;">* Todos os módulos integrados em uma única plataforma</p>
+        </section>
+        
+        <div class="comparison-grid">
+            <div class="card spdata-card">
+                <div class="card-header">
+                    <h3 class="card-title spdata-title">SPDATA SGH</h3>
+                </div>
+                <ul class="feature-list spdata-feature">
+                    <li>Foco 100% em saúde - especialistas com 30+ anos de experiência</li>
+                    <li>Contabilidade de Custos Hospitalares nativa</li>
+                    <li>Ferramenta de Acreditação integrada (ONA)</li>
+                    <li>PACS/RIS nativo para Centro de Diagnóstico</li>
+                    <li>Prontuário Eletrônico completo (UTI, Onco, CCIH)</li>
+                    <li>Gestão total do Centro Cirúrgico</li>
+                    <li>Faturamento robusto com auditoria anti-glosas</li>
+                    <li>BI nativo para decisões estratégicas</li>
+                    <li>Certificação SBIS - conformidade regulatória</li>
+                </ul>
+            </div>
+            
+            <div class="card risk-card">
+                <div class="card-header">
+                    <h3 class="card-title risk-title">Risk Sistemas</h3>
+                </div>
+                <ul class="feature-list risk-feature">
+                    <li>Multissetorial - saúde é apenas um dos nichos</li>
+                    <li>Gestão financeira básica sem controle de custos</li>
+                    <li>Sem ferramentas nativas para acreditação</li>
+                    <li>Requer PACS externo para Centro de Diagnóstico</li>
+                    <li>Prontuário com foco ambulatorial</li>
+                    <li>Gestão básica ou inexistente para alta complexidade</li>
+                    <li>Faturamento funcional, mas com risco de glosas</li>
+                    <li>Sem BI avançado para gestão hospitalar</li>
+                    <li>Limitações em conformidade regulatória</li>
+                </ul>
+            </div>
+        </div>
+        
+        <section>
+            <h2>Comparativo Detalhado por Funcionalidade</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Funcionalidade Crítica</th>
+                        <th>SPDATA SGH</th>
+                        <th>Risk Sistemas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gestão de Custos</td>
+                        <td class="spdata-cell">Avançada e nativa com rateio por centro de custo</td>
+                        <td class="risk-cell">Financeiro básico sem visão de custos indiretos</td>
+                    </tr>
+                    <tr>
+                        <td>Qualidade e Acreditação</td>
+                        <td class="spdata-cell">Ferramenta integrada para certificação ONA</td>
+                        <td class="risk-cell">Adaptação manual com planilhas externas</td>
+                    </tr>
+                    <tr>
+                        <td>Centro de Diagnóstico</td>
+                        <td class="spdata-cell">PACS/RIS nativo com visualizador DICOM web</td>
+                        <td class="risk-cell">Requer sistema PACS separado com integração complexa</td>
+                    </tr>
+                    <tr>
+                        <td>Prontuário Eletrônico</td>
+                        <td class="spdata-cell">Hospitalar profundo com módulos especializados</td>
+                        <td class="risk-cell">Perfil ambulatorial, insuficiente para internações complexas</td>
+                    </tr>
+                    <tr>
+                        <td>Faturamento</td>
+                        <td class="spdata-cell">Auditoria robusta com regras SUS/TISS complexas</td>
+                        <td class="risk-cell">Funcional, mas com menos travas contra glosas</td>
+                    </tr>
+                    <tr>
+                        <td>Estoque e Farmácia</td>
+                        <td class="spdata-cell">Rastreabilidade ANVISA completa</td>
+                        <td class="risk-cell">Controle simples sem robustez para hospitais</td>
+                    </tr>
+                    <tr>
+                        <td>Inteligência (BI)</td>
+                        <td class="spdata-cell">BI nativo completo para decisão estratégica</td>
+                        <td class="risk-cell">Relatórios estáticos sem ferramentas avançadas</td>
+                    </tr>
+                    <tr>
+                        <td>Foco da Empresa</td>
+                        <td class="spdata-cell">100% Saúde - Especialista</td>
+                        <td class="risk-cell">Multissetorial - Generalista</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="highlight">
+            <h2>Investimento Mais Acessível e Inteligente</h2>
+            <p>A SPDATA SGH não apenas oferece uma solução mais completa, mas também representa um <strong>investimento mais inteligente a médio e longo prazo</strong>. Enquanto sistemas básicos como o da Risk Sistemas podem parecer mais baratos inicialmente, eles geram custos ocultos significativos:</p>
+            <ul>
+                <li>Perda de receita por glosas não detectadas</li>
+                <li>Necessidade de múltiplos sistemas complementares</li>
+                <li>Retrabalho manual em processos críticos</li>
+                <li>Custos de integração de sistemas terceiros</li>
+                <li>Falta de indicadores para tomada de decisão estratégica</li>
+            </ul>
+            <p>A SPDATA elimina esses custos ocultos, oferecendo uma solução integrada que se paga através da recuperação de receita e eficiência operacional.</p>
+        </section>
+        
+        <section class="conclusion">
+            <h2>Conclusão para o Hospital Madalena Sofia</h2>
+            <p>"O Hospital Madalena Sofia chegou a um porte onde sistemas 'básicos' começam a custar caro — não na mensalidade, mas na perda de receita, na falta de indicadores e no retrabalho manual.</p>
+            <p>A Risk Sistemas é uma excelente solução para o cenário de ontem do hospital.</p>
+            <p>A SPDATA SGH é a única ferramenta preparada para o cenário de amanhã: com Acreditação, Centro de Diagnóstico Integrado e Gestão de Custos real.</p>
+            <p>Nós oferecemos a segurança de que vocês não precisarão trocar de sistema novamente daqui a 3 anos."</p>
+        </section>
+    </div>
+</body>
+</html>
